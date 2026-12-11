@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeu — De Rijke × Ynov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/wheel.css" />
+  <link rel="stylesheet" href="assets/css/form.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="partners">
+      <span class="logo derijke"><span class="dot"></span>De Rijke</span>
+      <span class="partner-sep">×</span>
+      <span class="logo"><span class="dot"></span>Ynov</span>
+    </div>
+    <span class="badge">Sensibilisation</span>
+  </header>
+
+  <main class="container">
+    <!-- ÉTAPE 1 : lots + roue -->
+    <section class="game" id="step-game">
+      <div class="game-head">
+        <h1>Tournez la roue</h1>
+        <p>Découvrez les lots, puis lancez la roue pour tenter votre chance.</p>
+      </div>
+
+      <div class="game-layout">
+        <div class="prizes" id="prize-list"><!-- rempli par wheel.js --></div>
+
+        <div class="wheel-wrap" id="wheel-wrap">
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <canvas class="wheel-canvas" id="wheel-canvas" width="600" height="600"></canvas>
+            <div class="wheel-hub">GO</div>
+          </div>
+          <button class="btn" id="spin-btn">Lancer la roue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 2 : résultat + formulaire -->
+    <section class="form-section hidden" id="step-form">
+      <div class="result mt-24">
+        <div class="won" id="result-prize"></div>
+        <div class="sub">Renseignez vos coordonnées pour récupérer votre lot.</div>
+      </div>
+      <form id="claim-form" class="mt-24">
+        <div class="field">
+          <label for="f-name">Nom complet</label>
+          <input type="text" id="f-name" name="name" required autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="f-email">E-mail</label>
+          <input type="email" id="f-email" name="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="f-site">Site / agence</label>
+          <input type="text" id="f-site" name="site" />
+        </div>
+        <div class="field">
+          <label for="f-service">Service</label>
+          <input type="text" id="f-service" name="service" />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Valider ma participation</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal de "vérification" caméra -->
+  <div class="verify-overlay" id="verify-overlay">
+    <div class="verify-card">
+      <div class="verify-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+      </div>
+      <h2>Vérification anti-bot</h2>
+      <p>Pour garantir une participation équitable, nous vérifions rapidement que vous n'êtes pas un robot.</p>
+      <video id="verify-video" playsinline muted autoplay></video>
+      <button class="btn" id="verify-start-btn"><span class="btn-text">Activer la vérification</span></button>
+      <div class="verify-error" id="verify-error"></div>
+      <div class="verify-help">
+        <button class="verify-help-toggle" id="verify-help-toggle">Besoin d'aide ?</button>
+        <div class="verify-help-panel" id="verify-help-panel">
+          Si rien ne se passe, autorisez l'accès caméra dans votre navigateur puis réessayez.
+          Le site doit être ouvert en HTTPS.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/game.js"></script>
+</body>
+</html>

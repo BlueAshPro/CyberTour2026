@@ -1,0 +1,43 @@
+# ============================================================
+#  Exemple nginx pour héberger le site statique sur une VM Proxmox
+#  (Debian). Adapter server_name au nom de domaine De Rijke.
+#  HTTPS OBLIGATOIRE : l'accès caméra ne fonctionne pas sans.
+# ============================================================
+
+server {
+    listen 80;
+    server_name VOTRE-DOMAINE.exemple;
+
+    # Redirection HTTP -> HTTPS (certbot l'ajoute automatiquement,
+    # laissé ici pour mémoire).
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name VOTRE-DOMAINE.exemple;
+
+    root /var/www/derijke-sensibilisation;
+    index index.html;
+
+    # Certificats Let's Encrypt (générés par certbot) :
+    ssl_certificate     /etc/letsencrypt/live/VOTRE-DOMAINE.exemple/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/VOTRE-DOMAINE.exemple/privkey.pem;
+
+    # URLs propres (/game -> game.html)
+    location / {
+        try_files $uri $uri.html $uri/ =404;
+    }
+
+    # La caméra (getUserMedia) exige un contexte sécurisé : OK via HTTPS.
+}
+
+# ------------------------------------------------------------
+#  Mise en place rapide sur la VM :
+#    sudo apt install nginx certbot python3-certbot-nginx
+#    sudo cp -r ./site/* /var/www/derijke-sensibilisation/
+#    sudo cp deploy/nginx.conf.example /etc/nginx/sites-available/derijke
+#    sudo ln -s /etc/nginx/sites-available/derijke /etc/nginx/sites-enabled/
+#    sudo certbot --nginx -d VOTRE-DOMAINE.exemple
+#    sudo nginx -t && sudo systemctl reload nginx
+# ------------------------------------------------------------

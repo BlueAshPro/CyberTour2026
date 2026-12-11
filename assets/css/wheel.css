@@ -1,0 +1,75 @@
+/* ============================================================
+   Page jeu : lots + roue
+   ============================================================ */
+
+.game { padding: 56px 0 40px; }
+.game-head { text-align: center; margin-bottom: 40px; }
+.game-head h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 12px; }
+.game-head p { color: var(--muted); max-width: 560px; margin: 0 auto; }
+
+.game-layout {
+  display: grid; gap: 40px; align-items: center;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 860px) { .game-layout { grid-template-columns: 1fr; } }
+
+/* --- Liste des lots ---------------------------------------------------- */
+.prizes { display: flex; flex-direction: column; gap: 12px; }
+.prize {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 18px;
+}
+.prize .pin {
+  width: 34px; height: 34px; border-radius: 10px; flex: none;
+  background: var(--surface-2); display: grid; place-items: center;
+  color: var(--accent); font-weight: 700; font-family: var(--font-display);
+}
+.prize .pname { font-weight: 600; }
+
+/* --- Roue -------------------------------------------------------------- */
+.wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 24px; transition: filter .3s ease, opacity .3s ease; }
+.wheel-frozen { filter: blur(4px); opacity: .45; pointer-events: none; }
+
+.wheel-stage { position: relative; width: 320px; height: 320px; max-width: 80vw; max-height: 80vw; }
+.wheel-canvas { width: 100%; height: 100%; border-radius: 50%; border: 6px solid var(--surface-2); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.wheel-pointer {
+  position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent;
+  border-top: 24px solid var(--accent); z-index: 3; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6));
+}
+.wheel-hub {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 56px; height: 56px; border-radius: 50%; background: var(--surface);
+  border: 3px solid var(--border); z-index: 2; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 800; color: var(--muted); font-size: .7rem;
+}
+
+/* --- Résultat ---------------------------------------------------------- */
+.result { text-align: center; }
+.result .won { font-family: var(--font-display); font-size: 1.6rem; margin: 8px 0 4px; }
+.result .sub { color: var(--muted); }
+
+/* --- Modal de vérification caméra ------------------------------------- */
+.verify-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.78); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; z-index: 50; padding: 24px;
+}
+.verify-overlay.active { display: flex; }
+.verify-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+  max-width: 420px; width: 100%; padding: 32px; text-align: center;
+}
+.verify-card h2 { font-size: 1.4rem; margin-bottom: 10px; }
+.verify-card p { color: var(--muted); font-size: .95rem; margin-bottom: 24px; }
+.verify-icon {
+  width: 64px; height: 64px; border-radius: 50%; background: var(--surface-2);
+  display: grid; place-items: center; margin: 0 auto 20px; color: var(--accent);
+}
+#verify-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.verify-help { margin-top: 18px; font-size: .85rem; }
+.verify-help-toggle { color: var(--accent); cursor: pointer; background: none; border: none; font: inherit; }
+.verify-help-panel { display: none; margin-top: 12px; color: var(--muted); text-align: left; font-size: .85rem; }
+.verify-help-panel.active { display: block; }
+.verify-error { display: none; color: #f87171; font-size: .85rem; margin-top: 12px; }
+.verify-error.active { display: block; }

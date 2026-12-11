@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirmation — De Rijke × Ynov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/form.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="partners">
+      <span class="logo derijke"><span class="dot"></span>De Rijke</span>
+      <span class="partner-sep">×</span>
+      <span class="logo"><span class="dot"></span>Ynov</span>
+    </div>
+    <span class="badge">Sensibilisation</span>
+  </header>
+
+  <main class="container">
+    <section class="confirm">
+      <div class="check">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
+      </div>
+      <h1>Participation enregistrée</h1>
+      <p>Merci d'avoir participé. Conservez cette page pour récupérer votre lot.</p>
+      <div class="prize-won" id="confirm-prize"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Opération de sensibilisation — De Rijke × Ynov</div>
+  </footer>
+
+  <script type="module">
+    import { getPrize, getClaim } from './assets/js/storage.js';
+    const prize = getPrize();
+    const el = document.getElementById('confirm-prize');
+    if (prize) el.textContent = 'Votre lot : ' + prize;
+    // Garde-fou : si on arrive ici sans participation, on renvoie à l'accueil.
+    if (!getClaim()) window.location.href = 'index.html';
+  </script>
+</body>
+</html>
