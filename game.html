@@ -1,103 +1,260 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jeu — De Rijke × Ynov</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/main.css" />
-  <link rel="stylesheet" href="assets/css/wheel.css" />
-  <link rel="stylesheet" href="assets/css/form.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="De Rijke × Ynov — Tentez votre chance !">
+  <title>De Rijke × Ynov</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/game.css">
+  <link rel="stylesheet" href="assets/css/verify.css">
+
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="partners">
-      <span class="logo derijke"><span class="dot"></span>De Rijke</span>
-      <span class="partner-sep">×</span>
-      <span class="logo"><span class="dot"></span>Ynov</span>
+
+  <nav class="site-nav">
+    <span class="site-nav__logo">DE RIJKE × YNOV</span>
+    <span class="tag tag--live">En direct</span>
+  </nav>
+
+  <header class="game-hero">
+    <div class="game-hero__eyebrow">
+      <span class="tag">Sensibilisation</span>
     </div>
-    <span class="badge">Sensibilisation</span>
+    <h1 class="game-hero__title">Participez<br>et gagnez.</h1>
+    <p class="game-hero__date">9 octobre 2026 — Rouen</p>
+    <div class="countdown-row" id="countdown" role="timer" aria-label="Compte à rebours">
+      <div class="cd-unit"><span class="cd-val" id="cd-d">00</span><span class="cd-lbl">jours</span></div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-unit"><span class="cd-val" id="cd-h">00</span><span class="cd-lbl">heures</span></div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-unit"><span class="cd-val" id="cd-m">00</span><span class="cd-lbl">min</span></div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-unit"><span class="cd-val" id="cd-s">00</span><span class="cd-lbl">sec</span></div>
+    </div>
   </header>
 
-  <main class="container">
-    <!-- ÉTAPE 1 : lots + roue -->
-    <section class="game" id="step-game">
-      <div class="game-head">
-        <h1>Tournez la roue</h1>
-        <p>Découvrez les lots, puis lancez la roue pour tenter votre chance.</p>
+  <section class="prizes-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Lots à gagner</p>
+        <h2 class="section-title">Ce qui est en jeu</h2>
+        <p class="section-sub text-muted">Une participation par personne. Tournez la roue, obtenez un lot, récupérez-le au stand !</p>
+      </div>
+      <div class="prizes-grid">
+        <div class="prize-card">
+          <div class="prize-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg></div>
+          <div class="prize-card__name">T-Shirt De Rijke</div>
+          <div class="prize-card__desc">Édition De Rijke, sérigraphie sur coton bio.</div>
+        </div>
+        <div class="prize-card">
+          <div class="prize-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+          <div class="prize-card__name">Clé USB 32 Go</div>
+          <div class="prize-card__desc">Chiffrée, USB-C/A, fournie avec lanyard.</div>
+        </div>
+        <div class="prize-card">
+          <div class="prize-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+          <div class="prize-card__name">Pack Stickers ×10</div>
+          <div class="prize-card__desc">Stickers vinyl mate, résistants à l'eau.</div>
+        </div>
+        <div class="prize-card prize-card--jackpot">
+          <div class="prize-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div class="prize-card__name">Sweat De Rijke</div>
+          <div class="prize-card__desc">Sweat zippé, broderie au dos.</div>
+        </div>
+        <div class="prize-card">
+          <div class="prize-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 10v3c0 1.1.9 2 2 2h1v2a2 2 0 002 2h10a2 2 0 002-2v-2h1a2 2 0 002-2v-3c0-1.1-.9-2-2-2h-1V6a2 2 0 00-2-2H7a2 2 0 00-2 2v2H4a2 2 0 00-2 2z"/><line x1="6" y1="15" x2="18" y2="15"/></svg></div>
+          <div class="prize-card__name">Accès VIP Lab-Cyber</div>
+          <div class="prize-card__desc">Place réservée</div>
+        </div>
+        <div class="prize-card">
+          <div class="prize-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+          <div class="prize-card__name">Badge collector 2026</div>
+          <div class="prize-card__desc">Badge numéroté, édition collector pour cette année.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wheel-section" id="wheel-section">
+    <div class="section-header">
+      <p class="section-label">La roulette</p>
+      <h2 class="section-title">Tentez votre chance</h2>
+      <p class="section-sub text-muted">Cliquez sur le bouton central pour participer. Vos coordonnées seront demandées, puis une vérification rapide anti-robot.</p>
+    </div>
+
+    <div class="already-played-notice" id="already-played">
+      <p style="font-size: var(--text-sm); color: var(--muted);">Vous avez déjà participé.</p>
+      <p style="font-family: var(--font-h); font-size: var(--text-lg); font-weight: 700;" class="already-prize-name">—</p>
+    </div>
+
+    <div class="wheel-wrap" id="wheel-wrap">
+      <div class="wheel-pointer" aria-hidden="true"></div>
+      <canvas id="wheelCanvas" role="img" aria-label="Roulette des lots De Rijke" tabindex="0"></canvas>
+      <button id="wheel-center-btn" class="wheel-center-btn" type="button" aria-label="Lancer la roulette">
+        LANCER
+      </button>
+    </div>
+  </section>
+
+  <footer class="site-footer container">
+    <p>Sensibilisation De Rijke × Ynov</p>
+    <p>Une participation par personne</p>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       MODAL 1 — INSCRIPTION (coordonnées + vérif BDD)
+  ═══════════════════════════════════════════════════════ -->
+  <div id="register-overlay" class="verify-overlay" role="dialog" aria-modal="true">
+    <div class="verify-modal">
+
+      <div class="verify-modal__head">
+        <h2 class="verify-modal__title">VOS INFORMATIONS</h2>
+        <p class="verify-modal__desc">
+          Renseignez vos coordonnées pour participer.<br>
+          Un seul essai par numéro de téléphone.
+        </p>
       </div>
 
-      <div class="game-layout">
-        <div class="prizes" id="prize-list"><!-- rempli par wheel.js --></div>
+      <div class="verify-modal__body">
+        <form id="register-form" novalidate style="width:100%">
+          <div style="display:flex;flex-direction:column;gap:var(--s4);">
 
-        <div class="wheel-wrap" id="wheel-wrap">
-          <div class="wheel-stage">
-            <div class="wheel-pointer"></div>
-            <canvas class="wheel-canvas" id="wheel-canvas" width="600" height="600"></canvas>
-            <div class="wheel-hub">GO</div>
+            <div class="field">
+              <label for="r-prenom">Prénom <span class="req">*</span></label>
+              <input type="text" id="r-prenom" placeholder="Jean" autocomplete="given-name">
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="r-nom">Nom <span class="req">*</span></label>
+              <input type="text" id="r-nom" placeholder="Dupont" autocomplete="family-name">
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="r-email">Email <span class="req">*</span></label>
+              <input type="email" id="r-email" placeholder="jean@email.com" autocomplete="email">
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="r-tel">Téléphone <span class="req">*</span></label>
+              <input type="tel" id="r-tel" placeholder="06 12 34 56 78" autocomplete="tel">
+              <span class="field-error"></span>
+            </div>
+
           </div>
-          <button class="btn" id="spin-btn">Lancer la roue</button>
-        </div>
-      </div>
-    </section>
+        </form>
 
-    <!-- ÉTAPE 2 : résultat + formulaire -->
-    <section class="form-section hidden" id="step-form">
-      <div class="result mt-24">
-        <div class="won" id="result-prize"></div>
-        <div class="sub">Renseignez vos coordonnées pour récupérer votre lot.</div>
+        <p id="register-global-error" style="display:none;margin-top:var(--s4);font-size:var(--text-sm);color:var(--danger);text-align:center;"></p>
       </div>
-      <form id="claim-form" class="mt-24">
-        <div class="field">
-          <label for="f-name">Nom complet</label>
-          <input type="text" id="f-name" name="name" required autocomplete="name" />
-        </div>
-        <div class="field">
-          <label for="f-email">E-mail</label>
-          <input type="email" id="f-email" name="email" required autocomplete="email" />
-        </div>
-        <div class="field">
-          <label for="f-site">Site / agence</label>
-          <input type="text" id="f-site" name="site" />
-        </div>
-        <div class="field">
-          <label for="f-service">Service</label>
-          <input type="text" id="f-service" name="service" />
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn">Valider ma participation</button>
-        </div>
-      </form>
-    </section>
-  </main>
 
-  <!-- Modal de "vérification" caméra -->
-  <div class="verify-overlay" id="verify-overlay">
-    <div class="verify-card">
-      <div class="verify-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
-          <path d="M9 12l2 2 4-4" />
-        </svg>
+      <div class="verify-modal__foot">
+        <button id="register-submit" class="btn btn-primary btn-lg" type="submit" form="register-form">
+          <span class="btn-text">Confirmer et accéder à la roulette</span>
+        </button>
+        <p style="font-size:var(--text-xs);color:var(--muted);text-align:center;margin-top:var(--s3);">
+          Données utilisées uniquement dans le cadre de cet événement.
+        </p>
       </div>
-      <h2>Vérification anti-bot</h2>
-      <p>Pour garantir une participation équitable, nous vérifions rapidement que vous n'êtes pas un robot.</p>
-      <video id="verify-video" playsinline muted autoplay></video>
-      <button class="btn" id="verify-start-btn"><span class="btn-text">Activer la vérification</span></button>
-      <div class="verify-error" id="verify-error"></div>
-      <div class="verify-help">
-        <button class="verify-help-toggle" id="verify-help-toggle">Besoin d'aide ?</button>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       MODAL 2 — VÉRIFICATION SELFIE
+  ═══════════════════════════════════════════════════════ -->
+  <div id="verify-overlay" class="verify-overlay" role="dialog" aria-modal="true" aria-labelledby="verify-title">
+    <div class="verify-modal">
+      <div class="verify-modal__head">
+        <h2 class="verify-modal__title" id="verify-title">ES-TU UN ROBOT ?</h2>
+        <p class="verify-modal__desc" id="verify-initial">Pour éviter les participations automatiques, nous avons besoin de confirmer que vous n'en êtes pas un.</p>
+      </div>
+      <div class="verify-modal__body">
+        <div class="verify-video-wrap" id="verify-video-wrap">
+          <video id="verify-video" playsinline muted autoplay aria-label="Aperçu caméra selfie"></video>
+          <div class="verify-countdown" id="verify-countdown" aria-live="assertive"></div>
+          <div class="verify-flash" id="verify-flash" aria-hidden="true"></div>
+        </div>
+        <div class="verify-preview" id="verify-preview">
+          <img id="verify-preview-img" alt="Votre selfie">
+        </div>
+        <p class="verify-error" id="verify-error" role="alert"></p>
+        <div class="verify-success" id="verify-success" role="status" aria-live="polite">
+          <div class="verify-success__icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="verify-success__title">Lets Go !!</div>
+          <div class="verify-success__sub">Lancement de la roulette…</div>
+        </div>
+      </div>
+      <div class="verify-modal__foot">
+        <button id="verify-start-btn" class="btn btn-primary btn-lg" type="button">
+          <span class="btn-text">Je confirme que je suis un humain</span>
+        </button>
+        <button type="button" class="verify-help-toggle" id="verify-help-toggle">Besoin d'aide ?</button>
         <div class="verify-help-panel" id="verify-help-panel">
-          Si rien ne se passe, autorisez l'accès caméra dans votre navigateur puis réessayez.
-          Le site doit être ouvert en HTTPS.
+          <ol>
+            <li>Appuyez sur <strong>Je confirme que je suis un humain</strong> et autorisez l'accès si demandé.</li>
+            <li>Attendez la validation automatique.</li>
+          </ol>
         </div>
       </div>
     </div>
   </div>
 
-  <script type="module" src="assets/js/game.js"></script>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MODAL 3 — RÉSULTAT ROUE
+  ═══════════════════════════════════════════════════════ -->
+  <div class="result-overlay" id="result-overlay" role="dialog" aria-modal="true">
+    <div class="result-card">
+      <div class="result-card__label">Résultat</div>
+      <div class="result-card__prize" id="result-prize"></div>
+      <p class="result-card__sub" id="result-sub"></p>
+      <div class="result-card__actions">
+        <button class="btn btn-ghost" id="result-close" type="button">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── Scripts ─────────────────────────────────────────── -->
+  <script type="module">
+    import { openRegister }           from './assets/js/register.js';
+    import { openVerify }             from './assets/js/verify.js';
+    import { initWheel, triggerSpin } from './assets/js/wheel.js';
+
+    // Countdown
+    const TARGET = new Date('2026-10-09T09:00:00').getTime();
+    const pad    = n => String(n).padStart(2, '0');
+    function tick() {
+      const d = Math.max(0, TARGET - Date.now());
+      document.getElementById('cd-d').textContent = pad(Math.floor(d / 86400000));
+      document.getElementById('cd-h').textContent = pad(Math.floor(d % 86400000 / 3600000));
+      document.getElementById('cd-m').textContent = pad(Math.floor(d % 3600000  / 60000));
+      document.getElementById('cd-s').textContent = pad(Math.floor(d % 60000    / 1000));
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    initWheel();
+
+    // Flow : Formulaire → Caméra selfie → Roue
+    document.getElementById('wheel-center-btn')?.addEventListener('click', () => {
+      openRegister(() => {      // 1. Coordonnées + vérif BDD
+        openVerify(() => {      // 2. Selfie anti-robot
+          triggerSpin();        // 3. Roue
+        });
+      });
+    });
+  </script>
+
 </body>
 </html>

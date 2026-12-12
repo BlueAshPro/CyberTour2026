@@ -1,6 +1,0 @@
-# rien de sensible ne doit être commité
-.env
-.env.local
-*.log
-.DS_Store
-node_modules/

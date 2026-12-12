@@ -1,53 +1,166 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sensibilisation De Rijke × Ynov</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/main.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sensibilisation De Rijke × Ynov. Participez et tentez votre chance.">
+  <title>De Rijke × Ynov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .landing {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--s8) var(--s6);
+      gap: var(--s8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Grille de fond subtile */
+    .landing::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 40%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .landing__content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--s6);
+      max-width: 560px;
+    }
+
+    .landing__title {
+      font-family: var(--font-h);
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: var(--white);
+    }
+
+    .landing__title .year {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.25);
+    }
+
+    .landing__sub {
+      font-size: var(--text-lg);
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .landing__meta {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .landing__actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--s3);
+      margin-top: var(--s2);
+    }
+
+    /* Ligne décorative */
+    .landing__rule {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--border-mid), transparent);
+    }
+
+    /* Nav */
+    .landing-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--s6);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .landing-nav__logo {
+      font-family: var(--font-h);
+      font-size: var(--text-base);
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    /* Footer */
+    .landing-foot {
+      position: relative;
+      z-index: 1;
+      font-size: var(--text-xs);
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="partners">
-      <span class="logo derijke"><span class="dot"></span>De Rijke</span>
-      <span class="partner-sep">×</span>
-      <span class="logo"><span class="dot"></span>Ynov</span>
-    </div>
-    <span class="badge">Sensibilisation</span>
-  </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="eyebrow">De Rijke × Ynov — Partenaires sensibilisation</span>
-      <h1>Tentez votre chance</h1>
-      <p>
-        Participez au jeu et tournez la roue pour tenter de gagner l'un de nos lots.
-        Quelques secondes suffisent.
+  <nav class="landing-nav">
+    <span class="landing-nav__logo">DE RIJKE × YNOV</span>
+    <span class="tag tag--live">En direct</span>
+  </nav>
+
+  <main class="landing">
+    <div class="landing__rule" aria-hidden="true"></div>
+
+    <div class="landing__content">
+
+      <div style="display:flex; align-items:center; gap:var(--s3);">
+        <span class="tag">Sensibilisation</span>
+        <span class="tag">9 oct. 2026</span>
+      </div>
+
+      <h1 class="landing__title">
+        DE RIJKE<br><span class="year">× YNOV</span>
+      </h1>
+
+      <p class="landing__sub">
+        Participez au jeu et tentez votre chance.<br>
+        Une participation par personne, des lots à gagner sur place.
       </p>
-      <a class="btn" href="game.html">Jouer maintenant</a>
-    </section>
 
-    <section class="grid mt-24">
-      <div class="card">
-        <h3>1. Découvrez les lots</h3>
-        <p>Écouteurs, enceinte, bons cadeaux et goodies De Rijke à gagner.</p>
+      <div class="landing__actions">
+        <a href="game.html" class="btn btn-primary btn-lg">
+          Accéder à la roulette
+        </a>
+        <p class="landing__meta">Rouen · Événement en cours</p>
       </div>
-      <div class="card">
-        <h3>2. Lancez la roue</h3>
-        <p>Une vérification rapide, puis la roue décide de votre lot.</p>
-      </div>
-      <div class="card">
-        <h3>3. Récupérez votre gain</h3>
-        <p>Renseignez vos coordonnées et présentez votre confirmation.</p>
-      </div>
-    </section>
+
+    </div>
+
+    <div class="landing__rule" aria-hidden="true"></div>
   </main>
 
-  <footer class="footer">
-    <div class="container">Opération de sensibilisation — De Rijke × Ynov</div>
+  <footer class="landing-foot" style="padding: var(--s6);">
+    <p>Sensibilisation De Rijke × Ynov</p>
   </footer>
+
 </body>
 </html>

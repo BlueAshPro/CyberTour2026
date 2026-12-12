@@ -1,100 +1,152 @@
 /**
- * wheel.js — rendu de la roue + tirage pondéré + animation.
- * Ne gère AUCUN listener de clic : le lancement est déclenché
- * depuis game.js après la "vérification" (évite le double listener
- * et les confettis prématurés rencontrés sur le CyberTour).
+ * DE RIJKE × YNOV — wheel.js
+ * 1 chance sur 5 (20%) — un seul tour, puis bouton désactivé
  */
 
-import { CONFIG } from './config.js';
+const SEGMENTS = [
+  { label: 'T-Shirt\nDe Rijke',   prize: true,  color: '#1d4ed8', text: '#ffffff' },
+  { label: 'Pas de\nlot',          prize: false, color: '#18181b', text: '#3f3f46' },
+  { label: 'Clé USB\n32 Go',       prize: true,  color: '#2563eb', text: '#ffffff' },
+  { label: 'Pas de\nlot',          prize: false, color: '#27272a', text: '#3f3f46' },
+  { label: 'Pack\nStickers ×10',   prize: true,  color: '#1e40af', text: '#ffffff' },
+  { label: 'Pas de\nlot',          prize: false, color: '#18181b', text: '#3f3f46' },
+  { label: 'Sweat\nDe Rijke',     prize: true,  color: '#1d4ed8', text: '#ffffff' },
+  { label: 'Pas de\nlot',          prize: false, color: '#27272a', text: '#3f3f46' },
+  { label: 'Accès VIP\nLab-Cyber', prize: true,  color: '#1e40af', text: '#ffffff' },
+  { label: 'Pas de\nlot',          prize: false, color: '#18181b', text: '#3f3f46' },
+  { label: 'Badge\nCollector',     prize: true,  color: '#2563eb', text: '#ffffff' },
+  { label: 'Pas de\nlot',          prize: false, color: '#27272a', text: '#3f3f46' },
+];
 
-const COLORS = ['#2563eb', '#1e3a8a', '#3b82f6', '#1d4ed8', '#60a5fa', '#172554'];
-let rotation = 0;
-let spinning = false;
+const N   = SEGMENTS.length;
+const ARC = (2 * Math.PI) / N;
 
-export function renderPrizeList(el) {
-  el.innerHTML = '';
-  CONFIG.PRIZES.forEach((p, i) => {
-    const row = document.createElement('div');
-    row.className = 'prize';
-    row.innerHTML = `<span class="pin">${i + 1}</span><span class="pname">${p.label}</span>`;
-    el.appendChild(row);
-  });
-}
+let currentAngle = 0;
+let spinning     = false;
+let hasSpun      = false;
+let canvas, ctx;
 
-export function drawWheel(canvas) {
-  const ctx = canvas.getContext('2d');
-  const n = CONFIG.PRIZES.length;
-  const size = canvas.width;
-  const cx = size / 2, cy = size / 2, r = size / 2;
-  const slice = (2 * Math.PI) / n;
+function draw() {
+  const cx = canvas.width  / 2;
+  const cy = canvas.height / 2;
+  const r  = cx - 4;
 
-  ctx.clearRect(0, 0, size, size);
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(rotation);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  for (let i = 0; i < n; i++) {
-    const start = i * slice - Math.PI / 2 - slice / 2;
+  SEGMENTS.forEach((seg, i) => {
+    const start = currentAngle + i * ARC;
+    const end   = start + ARC;
+
     ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.arc(0, 0, r, start, start + slice);
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
     ctx.closePath();
-    ctx.fillStyle = COLORS[i % COLORS.length];
+    ctx.fillStyle   = seg.color;
     ctx.fill();
+    ctx.strokeStyle = '#09090b';
+    ctx.lineWidth   = 2;
+    ctx.stroke();
 
-    // label
     ctx.save();
-    ctx.rotate(start + slice / 2);
+    ctx.translate(cx, cy);
+    ctx.rotate(start + ARC / 2);
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#fff';
-    ctx.font = '600 20px Inter, sans-serif';
-    ctx.fillText(CONFIG.PRIZES[i].label, r - 24, 7);
+    ctx.fillStyle = seg.text;
+    const fSize   = Math.max(9, Math.round(r * 0.075));
+    ctx.font      = `600 ${fSize}px 'Inter', sans-serif`;
+    const lines   = seg.label.split('\n');
+    const lh      = fSize + 3;
+    const yOff    = -(lines.length - 1) * lh / 2;
+    lines.forEach((line, li) => {
+      ctx.fillText(line, r - 12, yOff + li * lh + fSize * 0.35);
+    });
     ctx.restore();
-  }
-  ctx.restore();
-}
-
-function pickIndex() {
-  const total = CONFIG.PRIZES.reduce((s, p) => s + (p.weight || 1), 0);
-  let roll = Math.random() * total;
-  for (let i = 0; i < CONFIG.PRIZES.length; i++) {
-    roll -= CONFIG.PRIZES[i].weight || 1;
-    if (roll <= 0) return i;
-  }
-  return CONFIG.PRIZES.length - 1;
-}
-
-/**
- * Lance la roue et résout le lot gagné.
- * @returns {Promise<{index:number,label:string}>}
- */
-export function spin(canvas) {
-  return new Promise((resolve) => {
-    if (spinning) return;
-    spinning = true;
-
-    const n = CONFIG.PRIZES.length;
-    const slice = (2 * Math.PI) / n;
-    const index = pickIndex();
-
-    // position cible : le segment `index` sous le pointeur (haut)
-    const target = (2 * Math.PI * 5) + (2 * Math.PI - index * slice);
-    const start = rotation;
-    const delta = target - (start % (2 * Math.PI));
-    const duration = 4200;
-    const t0 = performance.now();
-
-    function frame(now) {
-      const t = Math.min((now - t0) / duration, 1);
-      const ease = 1 - Math.pow(1 - t, 3); // easeOutCubic
-      rotation = start + delta * ease;
-      drawWheel(canvas);
-      if (t < 1) requestAnimationFrame(frame);
-      else {
-        spinning = false;
-        resolve({ index, label: CONFIG.PRIZES[index].label });
-      }
-    }
-    requestAnimationFrame(frame);
   });
+
+  ctx.beginPath();
+  ctx.arc(canvas.width / 2, canvas.height / 2, 28, 0, 2 * Math.PI);
+  ctx.fillStyle   = '#09090b';
+  ctx.fill();
+  ctx.strokeStyle = '#2563eb';
+  ctx.lineWidth   = 3;
+  ctx.stroke();
+}
+
+export function initWheel() {
+  canvas = document.getElementById('wheelCanvas');
+  if (!canvas) return;
+  ctx = canvas.getContext('2d');
+
+  const size    = Math.min(380, window.innerWidth - 32);
+  canvas.width  = size;
+  canvas.height = size;
+
+  draw();
+
+  const ap = document.getElementById('already-played');
+  if (ap) ap.classList.remove('active');
+  const ww = document.getElementById('wheel-wrap');
+  if (ww) ww.style.pointerEvents = '';
+}
+
+export function triggerSpin() {
+  if (spinning || hasSpun) return;
+  spinning = true;
+
+  const centerBtn = document.getElementById('wheel-center-btn');
+  if (centerBtn) centerBtn.disabled = true;
+
+  const isWin = Math.random() < 0.20;
+
+  const candidats = [];
+  SEGMENTS.forEach((seg, i) => {
+    if (seg.prize === isWin) candidats.push(i);
+  });
+  const targetIdx    = candidats[Math.floor(Math.random() * candidats.length)];
+  const targetCenter = targetIdx * ARC + ARC / 2;
+  const finalAngle   = -(Math.PI / 2 + targetCenter + 7 * 2 * Math.PI);
+
+  animate(currentAngle, finalAngle, 5500, () => {
+    currentAngle = finalAngle % (2 * Math.PI);
+    spinning     = false;
+    hasSpun      = true;
+    // Bouton reste désactivé — un seul tour par chargement de page
+    showResult(SEGMENTS[targetIdx], isWin);
+  });
+}
+
+function animate(from, to, duration, done) {
+  const t0 = performance.now();
+  (function frame(now) {
+    const p  = Math.min(1, (now - t0) / duration);
+    const e  = 1 - Math.pow(1 - p, 4);
+    currentAngle = from + (to - from) * e;
+    draw();
+    p < 1 ? requestAnimationFrame(frame) : done();
+  })(performance.now());
+}
+
+function showResult(seg, isWin) {
+  const overlay  = document.getElementById('result-overlay');
+  const prizeEl  = document.getElementById('result-prize');
+  const subEl    = document.getElementById('result-sub');
+  const closeBtn = document.getElementById('result-close');
+
+  if (!overlay || !prizeEl || !subEl || !closeBtn) return;
+
+  if (isWin) {
+    if (window.confetti) {
+      confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+      setTimeout(() => confetti({ particleCount: 80, spread: 60, origin: { y: 0.5 } }), 700);
+    }
+    prizeEl.textContent = '🎉 ' + seg.label.replace('\n', ' ');
+    subEl.textContent   = 'Félicitations ! Nous avons vos coordonnées et nous vous contacterons pour vous remettre votre lot.';
+  } else {
+    prizeEl.textContent = 'Pas de chance…';
+    subEl.textContent   = 'Dommage ! Peut-être une prochaine fois. Merci d\'avoir participé !';
+  }
+
+  closeBtn.textContent = 'Fermer';
+  closeBtn.onclick     = () => overlay.classList.remove('active');
+  overlay.classList.add('active');
 }

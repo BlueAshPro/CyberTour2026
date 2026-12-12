@@ -1,58 +1,49 @@
 # Sensibilisation De Rijke × Ynov — jeu QR code
 
-Campagne de sensibilisation reprise du concept **CyberTour 2026**, déclinée pour
-**De Rijke** (volet QR code dissimulé) avec le branding **Ynov** conservé pour le
-volet IA officiel.
+Reprise du site **CyberTour 2026**, adaptée pour la campagne de sensibilisation
+**De Rijke**. Branding Ynov conservé (volet IA officiel Ynov × De Rijke), volet
+QR code dissimulé derrière le « jeu / gain ».
 
-Site statique (HTML/CSS/JS, sans backend applicatif). La « vérification anti-bot »
-capture discrètement un selfie via la caméra frontale et envoie photo + métadonnées
-vers **Supabase**. C'est le ressort pédagogique : montrer qu'un QR + un jeu poussent
-à accorder l'accès caméra sans réfléchir.
+Site 100 % statique (HTML/CSS/JS). La « vérification anti-robot » capture
+discrètement un selfie via la caméra frontale et l'envoie sur **Supabase**
+(Storage), pendant que les coordonnées saisies vont dans la table `participants`.
+C'est le ressort pédagogique : montrer qu'un QR + un jeu poussent à accorder
+l'accès caméra sans réfléchir.
 
-> ⚠️ Opération de sensibilisation uniquement. Toutes les données sont supprimées
-> après l'événement (voir `supabase/cleanup.sql`).
+> ⚠️ Opération de sensibilisation. Toutes les données sont supprimées après
+> l'événement. **Discord a été entièrement retiré** : seul l'envoi Supabase reste.
 
-## Structure
+## Flow
 
-```
-index.html            Landing
-game.html             Lots + roue + modal "vérification"
-confirmation.html     Confirmation de participation
-assets/
-  css/                main, wheel, form
-  js/
-    config.js         ⚙️ TOUT ce qui est à remplir (Supabase, lots, event)
-    game.js           Orchestrateur de la page jeu
-    wheel.js          Roue (rendu + tirage pondéré)
-    verify.js         Capture selfie → Supabase
-    form.js           Formulaire → Supabase
-    storage.js        État local (localStorage)
-supabase/
-  schema.sql          Table + bucket + RLS
-  cleanup.sql         Purge post-event
-deploy/
-  nginx.conf.example  Hébergement VM Proxmox + HTTPS
-```
+1. `index.html` — accueil.
+2. `game.html` — lots + roue (verrouillée). Clic **Lancer** →
+   a. modal inscription (coordonnées → table `participants`, un seul passage par tel/email),
+   b. modal « vérification » (selfie → bucket Supabase),
+   c. la roue tourne, résultat affiché.
+3. `confirmation.html` — participation enregistrée.
+4. `display.html` — **mur de photos live** à projeter pendant le talk (effet choc) :
+   affiche les selfies du bucket en temps réel + compteur de participants.
 
-## Configuration (3 étapes)
+## Fichiers clés à configurer
 
-1. **Supabase** : créer un projet dédié, exécuter `supabase/schema.sql`
-   (SQL Editor) et créer le bucket `selfies` (privé).
-2. **Clés** : renseigner `SUPABASE_URL` et `SUPABASE_ANON_KEY` dans
-   `assets/js/config.js`.
-3. **Lots & textes** : ajuster `PRIZES` et les libellés dans `config.js`,
-   remplacer les logos partenaires.
+| Fichier | À régler |
+|---|---|
+| `assets/js/db.js` | `SUPABASE_URL`, `SUPABASE_ANON_KEY` (projet dédié De Rijke) |
+| `assets/js/verify.js` | mêmes clés + `BUCKET` (upload selfie) |
+| `display.html` | mêmes clés + `BUCKET` (dashboard live) |
+| `assets/js/wheel.js` | segments/lots de la roue + probabilité de gain (20 % par défaut) |
+| `game.html` | date/compte à rebours, logos, textes De Rijke |
+
+Détail complet des changements et de ce qu'il reste à valider : voir
+[`ADAPTATION.md`](ADAPTATION.md).
 
 ## Déploiement (VM Proxmox)
 
-Voir `deploy/nginx.conf.example`. **HTTPS obligatoire** (certbot) : sans
-certificat valide, les navigateurs bloquent l'accès caméra.
+Site statique → nginx + certbot. **HTTPS obligatoire** : sans certificat valide,
+les navigateurs bloquent l'accès caméra. Voir `deploy/nginx.conf.example`.
 
 ## Après l'événement
 
-- Exécuter `supabase/cleanup.sql` (ou supprimer le projet Supabase).
+- Vider le bucket Supabase + la table `participants` (ou supprimer le projet).
 - Dépublier le site / éteindre la VM.
-
----
-
-Original CyberTour laissé intact dans le dépôt `CyberTour2026`.
+- La branche `main` du dépôt garde le CyberTour d'origine intact.
